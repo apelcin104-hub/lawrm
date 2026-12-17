@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Законка РМРП — Справочник УГИБДД (ИЗД. 3)</title>
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9lGH8tJKdtridjppryLBJlneenraXYkIIblNZYrW24rkvk0sxpXVHgnIJOqiKGSReQU4khRCi_074FVe6eFZ7nDZGnDpK6-qSGKy2xwvs1sE6Zka87VnOQbqoNDF1__I2N0Q5O50QJHUgHlhIxI-AnEW9NPLM6uU5B-2wYXdTewgIRl74sTpQ0vLoqaknPSy6J2FAKfN97Zafr0P5tU4txbOHC0MCE9yg2uriEVxlowaJCxDRSheRk2yAUHQ1ed2UBHnL4snboBUCltU9Wk39A-R8fkQ1fDFLQ53KfQeHQG1Cekh5O_f7ZAaJrB1uIoHyhx1eE9TkMNdulkltDPISA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbFpUWTNZbVkyTjJJelpqbGlPVFJqTURBd05qWXlaRGd4WVRRNVltVXdNakE0WW1Ka1lUWTBNVE13TnpjMlptTVNDeElIRU1pRDhkV19EQmdCJmZpbGVuYW1lPXpha29ua2Etcm1ycC12Ni5odG1sJm9waT0xMDMxMzUwNTA"/><style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=SnHCjHy5tTLyxc0TfOkYyhZKpq23-ary33K2op8XjN5-qG0bIDGuF-8es5Dt1mT9HDs0Og5FHTm-mVEznnELggNL4833WHsAOi3kH1QR1TJNLjdKWS8xpZCi6In8uqUYth2_Q195lmDFmfDUgjgarVx1_aUh4c_IaTal25_p8vc_PyWc_kWkbwfsT3830ikS6c45NwLlPw5YQ4Oh2bJdFw2tQWSYbBTbdxwzaVe1jGHNbmT0pc-l7DoWq_MvMLOUE2jKubp2gL3L3f3z7Zw9iBso_Gr6tpDdSWYk-RVZggaISuUSLkg6HAiJFQFb46P0f2HJ3nNx0xcMZmRe_QPMJg" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa01XWm1ObU0zTVRJeU1EY3paR0l6TURBd05qWXlaRGxoWlRnNE1HUmxaREEwWVRRMU1qZGxaRGt5WWpRMk56UVNDeElIRU1pRDhkV19EQmdCJmZpbGVuYW1lPXpha29ua2Etcm1ycC12Ny5odG1sJm9waT0xMDMxMzUwNTA"/><style>
   :root {
     --bg: #0b0f17;
     --bg-elev: #111827;
@@ -1570,7 +1570,7 @@ document.getElementById("saveAiConfigBtn")?.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (window.electronAPI && typeof window.electronAPI.onToggleVoice === "function") return;
+  if (window.electronAPI && typeof window.electronAPI.transcribeAudio === "function") return;
   const tag = document.activeElement ? document.activeElement.tagName : "";
   if (e.key === "F8" && state.aiConfig?.hotkeyF8 !== false && tag !== "INPUT" && tag !== "TEXTAREA") {
     e.preventDefault();
@@ -2228,9 +2228,9 @@ function downloadSelfHtml() {
   const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "zakonka-rmrp-v6.html";
+  a.download = "zakonka-rmrp-v7.html";
   a.click();
-  showToast("Файл zakonka-rmrp-v6.html скачан");
+  showToast("Файл zakonka-rmrp-v7.html скачан");
 }
 
 function switchTab(tabId) {
@@ -2522,6 +2522,19 @@ renderAll();
       Array.from(document.querySelectorAll("button")).find((b) => /голос/i.test(b.textContent || ""));
     const statusHint = document.getElementById("voiceStatusHint");
 
+    const hasElectronWhisper = !!(
+      window.electronAPI && typeof window.electronAPI.transcribeAudio === "function"
+    );
+
+    if (!hasElectronWhisper) {
+      if (statusHint) {
+        const hasWebSpeech = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+        statusHint.textContent = hasWebSpeech ? "Web Speech RU" : "Текстовый ввод";
+      }
+      console.log("[RMRP Voice] Browser mode -> using Web Speech API");
+      return;
+    }
+
     function setRecordingUi(isRecording, isProcessing) {
       if (voiceBar) voiceBar.classList.toggle("listening", !!isRecording);
       if (voiceBtn) {
@@ -2734,9 +2747,9 @@ renderAll();
       }
     }
 
-    if (window.electronAPI && typeof window.electronAPI.onToggleVoice === "function") {
+    if (statusHint) statusHint.textContent = "Whisper Local RU";
+    if (typeof window.electronAPI.onToggleVoice === "function") {
       window.electronAPI.onToggleVoice(toggleVoice);
-      if (statusHint) statusHint.textContent = "Whisper Local RU";
       console.log("[RMRP Voice] Connected to Electron Whisper");
     }
 
