@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Законка РМРП — Справочник УГИБДД (ИЗД. 3)</title>
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=SnHCjHy5tTLyxc0TfOkYyhZKpq23-ary33K2op8XjN5-qG0bIDGuF-8es5Dt1mT9HDs0Og5FHTm-mVEznnELggNL4833WHsAOi3kH1QR1TJNLjdKWS8xpZCi6In8uqUYth2_Q195lmDFmfDUgjgarVx1_aUh4c_IaTal25_p8vc_PyWc_kWkbwfsT3830ikS6c45NwLlPw5YQ4Oh2bJdFw2tQWSYbBTbdxwzaVe1jGHNbmT0pc-l7DoWq_MvMLOUE2jKubp2gL3L3f3z7Zw9iBso_Gr6tpDdSWYk-RVZggaISuUSLkg6HAiJFQFb46P0f2HJ3nNx0xcMZmRe_QPMJg" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa01XWm1ObU0zTVRJeU1EY3paR0l6TURBd05qWXlaRGxoWlRnNE1HUmxaREEwWVRRMU1qZGxaRGt5WWpRMk56UVNDeElIRU1pRDhkV19EQmdCJmZpbGVuYW1lPXpha29ua2Etcm1ycC12Ny5odG1sJm9waT0xMDMxMzUwNTA"/><style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Yjgx3H4xtapRUq5TukbDxyKI2DtoRnLLMYEZrr2dh7KS5j8NqG_9ZpA3BPtDHCl7THBq_Nxp2lorGPAm014PCAKgGjjzyRdYo6neIrzjiliOrKl2ARaQRfgoZuK5SHMCyOi3h0naaSBGBdvgm5Mn04QdjBmqNOE_RA0ABFqGMWMOYrzs4sSsMzuplH_MuWdYr5PMXQ5jOw56tRkW78QZWYMC0zV-Yk9d0_mMcia6ARI6pf4TWjumH84wysn56Vftav9c--rrDGtJ01NRMXzVKpk8WJx8sYQdrt79U3sKQ8xVpn4QSl7G_xgZJR2QG27-iS28jt65Tb8kwhDmUgPxFQ" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCak5qZ3daRFl5TkdZelpqVTJOVGN5TURBd05qWXlaRGxqTkRZeVkySXpZVEEwWVRRM05XUXhPRFl3WXpjMVlqTVNDeElIRU1pRDhkV19EQmdCJmZpbGVuYW1lPXpha29ua2Etcm1ycC12OC5odG1sJm9waT0xMDMxMzUwNTA"/><style>
   :root {
     --bg: #0b0f17;
     --bg-elev: #111827;
@@ -1228,7 +1228,14 @@ const VOICE_TRIGGERS = {
     "61": ["хулиганство"],
     "62.1": ["проникновение на закрытый", "залез на базу", "на запретной территории"],
     "63.1": ["незаконное оружие", "оборот оружия", "хранение оружия"],
-    "63.2": ["сиз", "бронежилет", "запрещенные сиз"],
+    "63.2": [
+      "сиз", "запрещенные сиз", "запрещённые сиз",
+      "средства индивидуальной защиты", "средство индивидуальной защиты",
+      "бронежилет", "бронижилет", "броник", "бронник", "бронек",
+      "броня", "броню", "броне", "брони", "броней", "бронёй",
+      "плитник", "плитоносец", "разгрузка", "разгрузку", "разгрузке", "разгрузкой", "разгрузки",
+      "кевлар", "защитный жилет", "тактический жилет", "жилет"
+    ],
     "63.3": ["открытое ношение", "оружие в руках", "достал ствол", "с автоматом", "со стволом"],
     "64": ["наркотики", "трава", "вещества", "запрещенка"],
     "67.1": ["неуплата штрафа", "не оплатил штраф", "отказ оплатить штраф"],
@@ -1263,9 +1270,29 @@ let lastAiMatches = [];
 let speechRec = null;
 let isSpeechListening = false;
 
+function normSearchText(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[.,!?;:"'«»()\[\]]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function matchesVoiceTrigger(code, id, normQuery) {
+  const triggers = VOICE_TRIGGERS[code] && VOICE_TRIGGERS[code][id];
+  if (!triggers || !normQuery) return false;
+  return triggers.some(rawP => {
+    const p = normSearchText(rawP);
+    if (!p) return false;
+    return normQuery.includes(p) || (normQuery.length >= 3 && p.includes(normQuery));
+  });
+}
+
 function matchLocalArticlesByText(rawText) {
   const q = String(rawText || "").toLowerCase().trim();
   if (!q) return [];
+  const qNorm = normSearchText(q);
   const found = [];
   const seen = new Set();
   const pushItem = (code, item) => {
@@ -1283,8 +1310,8 @@ function matchLocalArticlesByText(rawText) {
 
   for (const [code, map] of Object.entries(VOICE_TRIGGERS)) {
     const src = code === "koap" ? KOAP_DATA : code === "uk" ? UK_DATA : code === "pk" ? PROC_DATA : PDD_DATA;
-    for (const [artId, phrases] of Object.entries(map)) {
-      if (phrases.some(p => q.includes(p))) {
+    for (const artId of Object.keys(map)) {
+      if (matchesVoiceTrigger(code, artId, qNorm)) {
         const foundObj = src.find(x => x.id === artId);
         if (foundObj) pushItem(code, foundObj);
       }
@@ -1292,11 +1319,11 @@ function matchLocalArticlesByText(rawText) {
   }
 
   if (!found.length) {
-    const words = (q.match(/[а-яёa-z0-9]{5,}/g) || []);
+    const words = (qNorm.match(/[а-яa-z0-9]{5,}/g) || []);
     for (const w of words) {
-      for (const item of KOAP_DATA) if (item.title.toLowerCase().includes(w)) { pushItem("koap", item); if (found.length >= 6) break; }
+      for (const item of KOAP_DATA) if (normSearchText(item.title).includes(w)) { pushItem("koap", item); if (found.length >= 6) break; }
       if (found.length >= 6) break;
-      for (const item of UK_DATA) if (item.title.toLowerCase().includes(w)) { pushItem("uk", item); if (found.length >= 6) break; }
+      for (const item of UK_DATA) if (normSearchText(item.title).includes(w)) { pushItem("uk", item); if (found.length >= 6) break; }
       if (found.length >= 6) break;
     }
   }
@@ -2122,10 +2149,17 @@ function buildCalcSummaryHtml() {
 
 function renderCalc() {
   const q = (document.getElementById("calcFilterInput")?.value || "").trim().toLowerCase();
+  const qId = q.replace(/[.,!?;:]+$/g, "").trim();
+  const qNorm = normSearchText(q);
   const combined = [
     ...KOAP_DATA.map(x => ({ code: "koap", codeLabel: "КоАП", id: x.id, title: x.title, sub: formatRub(calcKoapFine(x).amount) })),
     ...UK_DATA.map(x => ({ code: "uk", codeLabel: "УК", id: x.id, title: x.title, sub: x.years ? `${x.years} л.` : formatRub(x.fine) }))
-  ].filter(x => !q || x.id.toLowerCase().includes(q) || x.title.toLowerCase().includes(q));
+  ].filter(x =>
+    !q ||
+    (qId && x.id.toLowerCase().includes(qId)) ||
+    (qNorm && normSearchText(x.title).includes(qNorm)) ||
+    matchesVoiceTrigger(x.code, x.id, qNorm)
+  );
 
   const srcEl = document.getElementById("calcSourceList");
   if (srcEl) {
@@ -2167,6 +2201,8 @@ function runGlobalSearch() {
   }
   box.classList.add("active");
   const ql = q.toLowerCase();
+  const qlId = ql.replace(/[.,!?;:]+$/g, "").trim();
+  const qlNorm = normSearchText(q);
 
   const allEntries = [
     ...KOAP_DATA.map(x => ({ code: "koap", codeName: "КоАП РФ", tab: "koap", id: x.id, title: x.title, desc: x.desc, extra: `Штраф: ${formatRub(calcKoapFine(x).amount)}` })),
@@ -2177,7 +2213,12 @@ function runGlobalSearch() {
 
   const matched = allEntries.filter(item => {
     if (gsCodeFilter !== "all" && item.code !== gsCodeFilter) return false;
-    return item.id.toLowerCase().includes(ql) || item.title.toLowerCase().includes(ql) || item.desc.toLowerCase().includes(ql);
+    return (
+      (qlId && item.id.toLowerCase().includes(qlId)) ||
+      (qlNorm && normSearchText(item.title).includes(qlNorm)) ||
+      (qlNorm && normSearchText(item.desc).includes(qlNorm)) ||
+      matchesVoiceTrigger(item.code, item.id, qlNorm)
+    );
   });
 
   document.getElementById("gsCount").textContent = matched.length;
@@ -2228,9 +2269,9 @@ function downloadSelfHtml() {
   const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "zakonka-rmrp-v7.html";
+  a.download = "zakonka-rmrp-v8.html";
   a.click();
-  showToast("Файл zakonka-rmrp-v7.html скачан");
+  showToast("Файл zakonka-rmrp-v8.html скачан");
 }
 
 function switchTab(tabId) {
@@ -2603,7 +2644,7 @@ renderAll();
       const dest = preferAnalyze ? analyzeInput : (searchInput || analyzeInput);
 
       if (dest) {
-        dest.value = clean;
+        dest.value = dest === searchInput ? clean.replace(/[.,!?;:]+$/g, "").trim() : clean;
         dest.dispatchEvent(new Event("input", { bubbles: true }));
         dest.dispatchEvent(new Event("change", { bubbles: true }));
         dest.focus();
