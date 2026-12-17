@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Законка РМРП — Справочник УГИБДД (ИЗД. 3)</title>
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9rr0eSLejf9trAeWwbWvJfO9ISpuYEza687L1J2KKWOi25CskImFfdZV-cJctVEXiauwPK_IxS6M8Y-oESUJ8zVGD1oyYrKVuiccMf8rd9gkLBRihmTn15zwQKcSk_SjjQSAr67KQ5REzQvfXoutAmxGBmigkUNAQg8lyhs5eYAaCTov8LZ8QaVWCP7qpnWSSdTumGzH1PcQgH82_C9O7ixmdhPbXWMKnLWo0dry_uP0foiURv7GBAWMMkKkF8bep75yKxEjfFGc5qkNlNMQynK_N1l22dGYcwk99G3NK18h4S27TaSTXgGoRYf9Er0FmNJpj4ctWTgK-0BKgYziGQ" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCaVltRXpOamN3T0dNMVlqRTRaVEJpTURBd05qWXlaREpoWXpVMFpHSTNNREF4TnpVellXTXlNVGN6WXpoa1lqTVNDeElIRU1pRDhkV19EQmdCJmZpbGVuYW1lPXpha29ua2Etcm1ycC12NC5odG1sJm9waT0xMDMxMzUwNTA"/><style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9lGH8tJKdtridjppryLBJlneenraXYkIIblNZYrW24rkvk0sxpXVHgnIJOqiKGSReQU4khRCi_074FVe6eFZ7nDZGnDpK6-qSGKy2xwvs1sE6Zka87VnOQbqoNDF1__I2N0Q5O50QJHUgHlhIxI-AnEW9NPLM6uU5B-2wYXdTewgIRl74sTpQ0vLoqaknPSy6J2FAKfN97Zafr0P5tU4txbOHC0MCE9yg2uriEVxlowaJCxDRSheRk2yAUHQ1ed2UBHnL4snboBUCltU9Wk39A-R8fkQ1fDFLQ53KfQeHQG1Cekh5O_f7ZAaJrB1uIoHyhx1eE9TkMNdulkltDPISA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbFpUWTNZbVkyTjJJelpqbGlPVFJqTURBd05qWXlaRGd4WVRRNVltVXdNakE0WW1Ka1lUWTBNVE13TnpjMlptTVNDeElIRU1pRDhkV19EQmdCJmZpbGVuYW1lPXpha29ua2Etcm1ycC12Ni5odG1sJm9waT0xMDMxMzUwNTA"/><style>
   :root {
     --bg: #0b0f17;
     --bg-elev: #111827;
@@ -285,6 +285,33 @@
   .regul-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
   .regul-card { background: var(--card-2); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: 10px; text-align: center; }
   .law-quote { background: var(--card-2); border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 6px; font-size: 12px; margin-bottom: 6px; }
+
+  .voice-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin: 10px 14px 0; padding: 8px 12px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .voice-bar.listening { border-color: var(--danger); background: var(--danger-soft); }
+  .voice-transcript {
+    flex: 1 1 220px; font-size: 12px; color: var(--text-muted);
+    background: var(--card-2); border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm); padding: 5px 9px; min-height: 30px;
+    display: flex; align-items: center;
+  }
+  .voice-transcript strong { color: var(--text); margin-right: 4px; }
+  #aiVoicePanel {
+    display: none; margin: 10px 14px 0;
+    background: var(--card); border: 1px solid var(--accent);
+    border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow);
+  }
+  #aiVoicePanel.active { display: block; }
+  .ai-advice-box {
+    background: var(--card-2); border-left: 3px solid var(--ok);
+    padding: 8px 10px; border-radius: 6px; font-size: 12px; margin-bottom: 8px;
+    white-space: pre-line;
+  }
+
 </style>
 </head>
 <body>
@@ -315,6 +342,33 @@
   </div>
 </header>
 
+
+<div class="voice-bar" id="voiceBar">
+  <button class="btn btn-primary" type="button" id="voiceHotkeyBtn" title="Нажмите F8 или кнопку для голосового ввода">🎙 Голос / ИИ [F8]</button>
+  <button class="btn" type="button" id="toggleAiPanelBtn">✨ Разбор ИИ</button>
+  <div class="voice-transcript" id="voiceTranscriptBox">
+    <strong>Речь:</strong> <span id="voiceTranscriptText">Нажмите [F8] и продиктуйте ситуацию...</span>
+  </div>
+  <span class="mono" style="font-size:11px;color:var(--text-dim);" id="voiceStatusHint">Web Speech RU</span>
+</div>
+
+<section id="aiVoicePanel">
+  <div class="gs-header">
+    <div>
+      <strong>✨ Голосовой и текстовый разбор с ИИ</strong>
+      <span style="font-size:11px;color:var(--text-muted);margin-left:6px;">Подбирает статьи, считает итог (лимит 8 лет УК, ×2 гл. IX) и даёт подсказку</span>
+    </div>
+    <button class="btn" type="button" id="closeAiPanelBtn">Скрыть ✕</button>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+    <input type="text" id="aiPromptInput" placeholder="Продиктуйте через F8 или введите ситуацию (например: красный, не остановился, тонировка, отказ от освидетельствования)..." style="flex:1 1 260px;padding:7px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card-2);color:var(--text);font-size:12px;">
+    <button class="btn btn-primary" type="button" id="runAiAnalyzeBtn">Разобрать</button>
+    <button class="btn btn-ok" type="button" id="addAiMatchesToCalcBtn">+ Все статьи в расчёт</button>
+  </div>
+  <div class="ai-advice-box" id="aiAdviceOutput">Ожидание фразы или текста для разбора...</div>
+  <div class="gs-grid" id="aiMatchedCards"></div>
+</section>
+
 <section id="globalSearchResults">
   <div class="gs-header">
     <div>
@@ -336,6 +390,7 @@
 <nav class="tabs" id="mainTabs">
   <button class="tab-btn active" type="button" data-tab="summary">Сводная (ИЗД. 3)</button>
   <button class="tab-btn" type="button" data-tab="stop">Остановка ТС (ст. 56–58)</button>
+  <button class="tab-btn" type="button" data-tab="detention">Порядок задержания (ст. 6–15)</button>
   <button class="tab-btn" type="button" data-tab="force25">Ст. 25 ПК (Сила и оружие)</button>
   <button class="tab-btn" type="button" data-tab="koap">КоАП РФ</button>
   <button class="tab-btn" type="button" data-tab="uk">УК РФ</button>
@@ -418,6 +473,15 @@
           </div>
         </div>
 
+        <div class="art-card pinned-fav">
+          <div class="art-top"><span class="art-title">Порядок задержания (ст. 6–15 ПК)</span><span class="tag tag-arrest">До 60 мин</span></div>
+          <div class="art-desc">1. Наручники (при основании по ст. 7). 2. Представиться + удостоверение/жетон. 3. Огласить причину и статьи. 4. Первичный обыск. 5. Доставление в отдел/КПЗ. 6. Для госслужащего — вызов СК/прок/рук (5 мин ответ, 10 мин приезд). 7. Права до ареста (звонок 2 мин, адвокат через функционал, беседа 5 мин).</div>
+          <div class="art-foot">
+            <button class="btn btn-primary" type="button" data-switch-tab="detention">Открыть порядок задержания →</button>
+            <button class="btn" type="button" data-timer-start="det3600">▶ 60:00</button>
+          </div>
+        </div>
+
         <div class="art-card">
           <div class="art-top"><span class="art-title">Ст. 25 ПК (Сила, тайзер и оружие)</span></div>
           <div class="art-desc">Тайзер (25.3): после 1 предупреждения (или без, если нет возможности). Оружие против вооружённого (25.2): предупреждение + выстрел в воздух (при явной угрозе жизни — без предупреждения). Остановка ТС огнём (25.4): после 3 требований.</div>
@@ -484,6 +548,84 @@
         <div class="panel">
           <h3>⚖️ Частые нарушения при остановке ТС</h3>
           <div id="stopViolationsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.5. ПОРЯДОК ЗАДЕРЖАНИЯ -->
+  <section id="tab-detention" class="tab-panel">
+    <div class="alert-box alert-warn">
+      <strong>Ключевые лимиты задержания (ПК РФ):</strong> общий срок — <strong>до 60 мин</strong> (ст. 3, 6 ПК); предварительное задержание госслужащим — <strong>до 15 мин</strong> (ст. 6 ПК); звонок — <strong>до 2 мин</strong> (1 кольцо наручников, ст. 8–9 ПК); беседа с адвокатом — <strong>до 5 мин</strong> (ст. 8 ПК); госслужащий — ответ СК/прок/рук <strong>5 мин</strong>, приезд <strong>10 мин</strong> (ст. 10.3 ПК); хранение видеофиксации — <strong>72 часа</strong> (ст. 15 ПК).
+    </div>
+
+    <div class="calc-layout">
+      <div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <h3 style="margin:0;">✅ Пошаговый порядок задержания (ст. 6–15 ПК РФ)</h3>
+            <button class="btn" type="button" id="resetDetentionBtn">Сбросить</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+            <button class="btn btn-primary" type="button" data-timer-start="det3600">▶ Задержание (60:00)</button>
+            <button class="btn" type="button" data-timer-start="call120">▶ Звонок (2:00)</button>
+            <button class="btn" type="button" data-timer-start="conf300">▶ Беседа адвоката (5:00)</button>
+            <button class="btn btn-warn" type="button" data-timer-start="gov300">▶ СК/Прок ответ (5:00)</button>
+            <button class="btn btn-warn" type="button" data-timer-start="gov600">▶ СК/Прок приезд (10:00)</button>
+          </div>
+          <div class="checklist" id="detentionChecklist"></div>
+        </div>
+
+        <div class="panel">
+          <h3>🗣️ Права задержанного — текст для озвучки (ст. 8–9 ПК)</h3>
+          <div class="art-sanction" id="detentionRightsText">Вы задержаны по подозрению в совершении правонарушения. Вы имеете право не свидетельствовать против себя. Вы имеете право на один телефонный звонок длительностью до 2 минут и на присутствие адвоката (вызывается самостоятельно через функционал, конфиденциальная беседа — до 5 минут). Все права реализуются последовательно до стадии ареста.</div>
+          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-primary" type="button" id="copyDetentionRightsBtn">📋 Копировать текст прав</button>
+            <span style="font-size:11px;color:var(--text-muted);">В российском праве на RMRP используется формулировка «Права задержанного» (а не «Миранда»).</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>🏛️ Особый порядок: задержание государственного служащего (ст. 10, 12, 17 ПК)</h3>
+          <div class="alert-box alert-danger" style="margin-bottom:8px;">
+            <strong>Обязательно до ареста:</strong> проверьте наличие статуса неприкосновенности (ст. 17 ПК) и вызовите руководство задержанного, Следственный комитет (СК) и Прокуратуру.
+          </div>
+          <div class="law-quote"><strong>Тайминги ожидания (ст. 10.3 ПК):</strong> ожидание ответа от СК / Прокуратуры / руководства — <strong>5 минут</strong>; ожидание приезда — <strong>10 минут</strong>.</div>
+          <div class="law-quote"><strong>Допуск на место (ст. 11 ПК):</strong> посторонние лица обязаны находиться не ближе 10 шагов / вне помещения. Допускаются: оперативная группа, задержанный, 1 адвокат, СК / прокуратура / руководство / ФСБ (по 1 сотруднику).</div>
+          <div class="law-quote"><strong>Множитель штрафа (ст. 4.7 КоАП):</strong> при нарушении гл. IX КоАП госслужащим (в т.ч. вне службы) штраф удваивается — включите кнопку <strong>«⚡ Госслужащий ×2»</strong> в шапке.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <h3 style="margin:0;">📌 Основания для задержания (ст. 7 ПК)</h3>
+            <div class="art-links" id="detentionArt7Links"></div>
+          </div>
+          <div class="law-quote">Задержание допускается при наличии одного из законных оснований:</div>
+          <ul style="margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">
+            <li>Лицо застигнуто при совершении преступления/правонарушения или непосредственно после него.</li>
+            <li>На лицо прямо указали <strong>3 и более очевидцев</strong>.</li>
+            <li>На лице, его одежде, при нём или в ТС обнаружены явные следы правонарушения.</li>
+            <li>Имеется постановление / ордер / привод / допрос в порядке УПК / ПК.</li>
+            <li>Сокрытие лица маской в общественном месте и отказ предъявить документ, удостоверяющий личность.</li>
+            <li><strong>Неуплата штрафа в течение 35 секунд</strong> после передачи протокола (ст. 7 ч. 1 п. 6 ПК → ст. 67 УК).</li>
+            <li>Нахождение лица в розыске по базе СПРП.</li>
+            <li>Наличие видеофиксации правонарушения или официальной ориентировки.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <h3 style="margin:0;">🔓 Основания для окончания задержания и освобождения (ст. 14 ПК)</h3>
+            <div class="art-links" id="detentionArt14Links"></div>
+          </div>
+          <div class="art-desc">Задержанный подлежит немедленному освобождению, если: не подтвердилось подозрение в совершении преступления; отсутствуют основания для применения меры ареста; истёк максимальный срок задержания (<strong>60 минут</strong>); отсутствует видеофиксация нарушения или допущены существенные нарушения порядка задержания.</div>
+        </div>
+
+        <div class="panel">
+          <h3>📖 Ключевые статьи ПК РФ по задержанию</h3>
+          <div id="detentionArticlesList" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </div>
     </div>
@@ -626,6 +768,29 @@
           <button class="btn btn-primary" type="button" id="saveForumUrlsBtn">💾 Сохранить ссылки</button>
           <button class="btn" type="button" id="resetForumUrlsBtn">Сбросить по умолчанию</button>
         </div>
+        <hr style="border:none;border-top:1px solid var(--border-soft);margin:14px 0;">
+        <h3>🤖 Настройки ИИ для разбора речи (опционально)</h3>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:0;">
+          Без указания API работает мгновенный локальный подбор по правилам памятки. Если указать свой эндпоинт (OpenAI-совместимый / прокси / воркер) и ключ — будет подключаться ИИ.
+        </p>
+        <div class="field-group">
+          <label>URL API / прокси (например, https://api.openai.com/v1/chat/completions)</label>
+          <input type="url" id="aiEndpointInput" placeholder="Оставьте пустым для локального разбора">
+        </div>
+        <div class="field-group">
+          <label>Модель</label>
+          <input type="text" id="aiModelInput" placeholder="gpt-4o-mini">
+        </div>
+        <div class="field-group">
+          <label>API-ключ (хранится только в localStorage браузера)</label>
+          <input type="password" id="aiApiKeyInput" placeholder="sk-...">
+        </div>
+        <div class="field-group">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="voiceHotkeyEnabled" checked> Глобальная клавиша F8 для голосового ввода (когда курсор не в поле ввода)
+          </label>
+        </div>
+        <button class="btn btn-ok" type="button" id="saveAiConfigBtn">💾 Сохранить настройки ИИ</button>
       </div>
       <div class="panel">
         <h3>📝 Служебные заметки и экспорт/импорт</h3>
@@ -806,6 +971,12 @@ const PROC_DATA = [
   { id: "9", title: "Реализация прав задержанного", desc: "Права реализуются последовательно на усмотрение задержанного. Звонок — отстёгивается одно кольцо наручников (отсчёт с момента отстёгивания). Адвоката задержанный вызывает самостоятельно через функционал." },
   { id: "10", title: "Порядок проведения задержания и гос. служащих", desc: "Спецсредства -> идентификация (удостоверение/жетон) -> оглашение статей -> личный обыск -> доставление. Для гос. служащих: вызов СК, прокуратуры, руководства (ответ 5 мин, приезд 10 мин)." },
   { id: "11", title: "Допуск на место процессуальных действий", desc: "Посторонние — не ближе 10 шагов / вне помещения. Допускаются субъекты: оперативная группа, задержанный, 1 адвокат, СК/прокуратура/руководство/ФСБ (1 сотр.) и др." },
+  { id: "12", title: "Задержание адвоката и госслужащего", desc: "Особый порядок задержания адвокатов и государственных служащих с соблюдением уведомления уполномоченных органов." },
+  { id: "14", title: "Основания окончания задержания и освобождения", desc: "Освобождение при неподтверждении подозрения, отсутствии доказательств/видеофиксации, истечении 60 минут или нарушении порядка задержания." },
+  { id: "15", title: "Обязанности сотрудника и видеофиксация (72 ч)", desc: "Сотрудник обязан представиться, назвать причину и статьи задержания, вести и хранить видеофиксацию процессуальных действий не менее 72 часов." },
+  { id: "17", title: "Лица со статусом неприкосновенности", desc: "Особый порядок в отношении лиц, обладающих статусом неприкосновенности или правовой защитой." },
+  { id: "18", title: "Арест (передача в КПЗ / ИВС)", desc: "Арест — мера лишения свободы с момента помещения в КПЗ/ИВС; применяется только после реализации всех прав задержанного." },
+  { id: "19", title: "Личный обыск задержанного", desc: "Подозреваемый может быть подвергнут личному обыску в рамках задержания (первичный — для безопасности, вторичный — перед арестом)." },
   { id: "24", title: "Право на применение силы, спецсредств и оружия", desc: "Регламентирует право сотрудников государственных органов на применение физической силы, специальных средств и огнестрельного оружия." },
   { id: "25", title: "Применение физической силы, спецсредств и вооружения", desc: "25.1 — право применения соразмерно угрозе + обязанность вызвать/оказать медпомощь после огнестрела. 25.2 — огнестрел (предупреждение + выстрел в воздух; при явной угрозе жизни — без предупреждения). 25.3 — тайзер после 1 предупреждения. 25.4 — огонь/спецсредства по ТС после 3 требований остановки." },
   { id: "56", title: "Причины остановки транспортных средств", desc: "1) Нарушение УК/КоАП в любом проявлении; 2) нарушение ПДД в любом проявлении; 3) проверка документов." },
@@ -835,6 +1006,18 @@ const STOP_STEPS_BASE = [
   "При неуплате штрафа в течение 35 секунд после передачи протокола — задержание по ст. 7 ч. 1 п. 6 ПК и ст. 67 УК."
 ];
 
+const DETENTION_STEPS_BASE = [
+  "Убедиться в наличии законного основания для задержания (ст. 7 ПК) и включённой видеофиксации (хранится 72 часа, ст. 15 ПК).",
+  "Применить спецсредства (наручники) для фиксации подозреваемого (ст. 10, ст. 25 ПК).",
+  "Идентифицировать себя: представиться и предъявить служебное удостоверение / жетон (ст. 10, ст. 15 ПК).",
+  "Огласить причину задержания и вменяемые статьи УК РФ / КоАП РФ (ст. 10, ст. 15 ПК).",
+  "Провести первичный личный обыск — изъять оружие и проверить на запрещённые предметы (ст. 10, ст. 19 ПК).",
+  "Доставить задержанного в отдел / орган следствия / КПЗ, не допуская посторонних ближе 10 шагов (ст. 10, ст. 11 ПК).",
+  "Если задержан госслужащий — проверить неприкосновенность (ст. 17 ПК) и вызвать СК, Прокуратуру и руководство (ответ 5 мин, приезд 10 мин, ст. 10.3 ПК).",
+  "Реализовать права задержанного ДО ареста (ст. 8–9 ПК): не свидетельствовать против себя; 1 звонок до 2 мин (отстегнуть 1 кольцо наручников); адвокат (вызывается игроком через функционал, конфиденциальная беседа до 5 мин; на время ожидания проц. действия приостанавливаются).",
+  "Провести вторичный обыск, сверить статьи и множитель ×2 для госслужащего (ст. 4.7 КоАП), оформить арест / передачу в КПЗ (ст. 18 ПК; общий срок задержания — не более 60 мин)."
+];
+
 const WEAPON_CHECKS = [
   "Ст. 25.1: Оценена соразмерность угрозе жизни и здоровью (своему или граждан).",
   "Ст. 25.2 (невооружённый): Исчерпаны все иные средства принуждения + сделано предупреждение и дано время на выполнение.",
@@ -854,6 +1037,7 @@ let state = {
   profile: { rank: "", name: "", badge: "" },
   notes: "",
   stopChecks: {},
+  detentionChecks: {},
   weaponChecks: {},
   calcSelected: []
 };
@@ -867,7 +1051,8 @@ function loadState() {
         ...state,
         ...parsed,
         forumUrls: { ...DEFAULT_FORUM_URLS, ...(parsed.forumUrls || {}) },
-        profile: { ...state.profile, ...(parsed.profile || {}) }
+        profile: { ...state.profile, ...(parsed.profile || {}) },
+        detentionChecks: { ...(parsed.detentionChecks || {}) }
       };
     }
   } catch (e) {}
@@ -1002,6 +1187,396 @@ function toggleFav(id) {
   saveState();
   renderAll();
 }
+
+const VOICE_TRIGGERS = {
+  koap: {
+    "9.1.1": ["без документов", "нет документов", "забыл документы"],
+    "9.1.2": ["без прав", "нет прав", "без ву", "нет водительского"],
+    "9.2": ["не передает документы", "не показал документы", "не дал документы", "отказался дать документы"],
+    "9.3": ["без номеров", "нет номеров", "без грз", "незарегистрирован", "скрыл номера"],
+    "9.4": ["тонировка", "тонер", "лобовое в тонере", "глухая тонировка"],
+    "9.5": ["неисправность", "битый", "дымит", "без фар"],
+    "9.8": ["не остановился", "игнорирует остановку", "погоня", "не реагирует на мегафон"],
+    "9.14": ["красный", "на красный", "проехал на красный", "светофор"],
+    "9.15": ["стоп линия", "стоп-линия", "за стоп линию"],
+    "9.20": ["встречка", "по встречке", "встречная полоса"],
+    "9.22": ["выезд на встречку"],
+    "9.25": ["обочина", "по обочине", "тротуар", "по тротуару", "разделительная"],
+    "9.30": ["стоянка на зебре", "на пешеходном", "припарковался на тротуаре"],
+    "9.37": ["не уступил спец", "не пропустил мигалку", "не уступил дпс", "не уступил скорой"],
+    "9.40": ["не уступил пешеходу", "не пропустил пешехода"],
+    "9.41": ["скрылся с дтп", "уехал с дтп", "покинул место дтп", "скрытие с дтп"],
+    "9.42": ["пьяный", "опьянение", "алкоголь", "под шафе", "передал управление пьяному"],
+    "9.43": ["отказ от освидетельствования", "отказался дуть", "отказ от алкотестера", "не дует"],
+    "9.44": ["опасное вождение", "шашки", "подрезал", "дрифт"],
+    "9.45.4": ["превышение на 80", "более 80", "свыше 80"],
+    "8.1": ["мелкое хулиганство", "мат", "матерится", "ругается матом"],
+    "8.2": ["побои", "ударил", "дерётся", "драка"],
+    "8.7": ["неповиновение", "не подчиняется", "игнорирует требование"],
+    "8.12": ["маска", "в маске", "скрывает лицо"],
+    "8.13": ["холодное оружие", "нож", "с ножом"],
+    "5.2": ["оскорбление", "обозвал"]
+  },
+  uk: {
+    "37.1": ["убийство", "убил", "застрелил"],
+    "38.1": ["тяжкий вред", "тяжело ранил"],
+    "39": ["угроза убийством", "угрожает убить"],
+    "44": ["кража", "украл", "обокрал"],
+    "47.1": ["разбой", "ограбил с оружием"],
+    "49.1": ["угон", "угнал машину", "угнал авто"],
+    "49.2": ["угон служебной", "угнал патрульную", "угнал дпс"],
+    "61": ["хулиганство"],
+    "62.1": ["проникновение на закрытый", "залез на базу", "на запретной территории"],
+    "63.1": ["незаконное оружие", "оборот оружия", "хранение оружия"],
+    "63.2": ["сиз", "бронежилет", "запрещенные сиз"],
+    "63.3": ["открытое ношение", "оружие в руках", "достал ствол", "с автоматом", "со стволом"],
+    "64": ["наркотики", "трава", "вещества", "запрещенка"],
+    "67.1": ["неуплата штрафа", "не оплатил штраф", "отказ оплатить штраф"],
+    "68.1": ["дтп тяжкий вред", "сбил человека"],
+    "68.2": ["дтп смерть", "насмерть сбил"],
+    "79": ["взятка", "дал взятку", "взял взятку", "предложил деньги"],
+    "89": ["посягательство на жизнь", "стрелял в сотрудника", "стреляет в полицию"],
+    "90.1": ["насилие", "ударил сотрудника", "сопротивление с силой"],
+    "91": ["оскорбление власти", "оскорбил сотрудника", "оскорбил меня"],
+    "93": ["помеха", "мешает работе", "отвлекает"]
+  },
+  pk: {
+    "8": ["адвокат", "звонок", "права задержанного", "беседа с адвокатом"],
+    "7": ["основания задержания", "за что задержать", "причина задержания"],
+    "10": ["порядок задержания", "задержание", "задержали сотрудника", "госслужащий задержан", "вызов ск", "вызов прокуратуры"],
+    "14": ["освободить", "окончание задержания", "отпустить задержанного"],
+    "25": ["тайзер", "электрошокер", "оружие", "применить силу", "стрелять по колесам"],
+    "57": ["мегафон", "остановка тс", "требование остановиться"],
+    "58": ["выйти из машины", "удостоверение", "представиться"]
+  }
+};
+
+state.aiConfig = {
+  endpoint: "",
+  model: "gpt-4o-mini",
+  apiKey: "",
+  hotkeyF8: true,
+  ...(state.aiConfig || {})
+};
+
+let lastAiMatches = [];
+let speechRec = null;
+let isSpeechListening = false;
+
+function matchLocalArticlesByText(rawText) {
+  const q = String(rawText || "").toLowerCase().trim();
+  if (!q) return [];
+  const found = [];
+  const seen = new Set();
+  const pushItem = (code, item) => {
+    const k = code + ":" + item.id;
+    if (!seen.has(k)) { seen.add(k); found.push({ code, item }); }
+  };
+
+  const nums = q.match(/\b\d+(?:\.\d+){0,2}\b/g) || [];
+  for (const num of nums) {
+    for (const item of KOAP_DATA) if (item.id === num) pushItem("koap", item);
+    for (const item of UK_DATA) if (item.id === num) pushItem("uk", item);
+    for (const item of PROC_DATA) if (item.id === num) pushItem("pk", item);
+    for (const item of PDD_DATA) if (item.id === num) pushItem("pdd", item);
+  }
+
+  for (const [code, map] of Object.entries(VOICE_TRIGGERS)) {
+    const src = code === "koap" ? KOAP_DATA : code === "uk" ? UK_DATA : code === "pk" ? PROC_DATA : PDD_DATA;
+    for (const [artId, phrases] of Object.entries(map)) {
+      if (phrases.some(p => q.includes(p))) {
+        const foundObj = src.find(x => x.id === artId);
+        if (foundObj) pushItem(code, foundObj);
+      }
+    }
+  }
+
+  if (!found.length) {
+    const words = (q.match(/[а-яёa-z0-9]{5,}/g) || []);
+    for (const w of words) {
+      for (const item of KOAP_DATA) if (item.title.toLowerCase().includes(w)) { pushItem("koap", item); if (found.length >= 6) break; }
+      if (found.length >= 6) break;
+      for (const item of UK_DATA) if (item.title.toLowerCase().includes(w)) { pushItem("uk", item); if (found.length >= 6) break; }
+      if (found.length >= 6) break;
+    }
+  }
+  return found;
+}
+
+function buildLocalAdvice(text, matches) {
+  if (!matches.length) {
+    return "Статьи по ключевым словам не найдены. Уточните нарушение (например: «красный, не остановился по мегафону, тонировка, отказ от освидетельствования» или номер статьи).";
+  }
+  let totalFine = 0, totalYears = 0, maxArrest = 0, maxStars = 0, hasLic = false;
+  const tips = [];
+  for (const { code, item } of matches) {
+    if (code === "koap") {
+      const f = calcKoapFine(item);
+      totalFine += f.amount;
+      maxArrest = Math.max(maxArrest, item.arrestDays || 0);
+      maxStars = Math.max(maxStars, item.stars || 0);
+      if (item.lic) hasLic = true;
+    } else if (code === "uk") {
+      totalFine += item.fine || 0;
+      totalYears += item.years || 0;
+      maxStars = Math.max(maxStars, item.stars || 0);
+    } else if (code === "pk" && item.id === "8") {
+      tips.push("Адвокат вызывается игроком через функционал; беседа до 5 мин, звонок до 2 мин (1 кольцо наручников).");
+    } else if (code === "pk" && item.id === "25") {
+      tips.push("Ст. 25 ПК: тайзер — после 1 предупреждения; огонь по ТС — после 3 требований остановки в мегафон.");
+    } else if (code === "pk" && (item.id === "57" || item.id === "58")) {
+      tips.push("Ст. 57–58 ПК: маячки + мегафон; удостоверение после выхода водителя (по ст. 58.3 в форме допустим сначала выход).");
+    }
+  }
+  const cappedYears = Math.min(8, totalYears);
+  const lines = [
+    `Итог: штраф ${formatRub(totalFine)}${cappedYears ? ` • срок ЛС: ${formatYears(cappedYears)}` : ""}${totalYears > 8 ? ` (лимит 8 лет — свыше только СК и ФСБ; по сумме ${formatYears(totalYears)})` : ""}${maxArrest ? ` • арест до ${maxArrest} сут.` : ""}${maxStars ? ` • СПРП ${maxStars}★` : ""}${hasLic ? " • лишение ВУ" : ""}.`
+  ];
+  if (tips.length) lines.push(...tips);
+  return lines.join("\n");
+}
+
+async function callOptionalAiEndpoint(text, localMatches) {
+  const cfg = state.aiConfig || {};
+  if (!cfg.endpoint || !cfg.apiKey) return null;
+  const candidateArticles = localMatches.slice(0, 12).map(({ code, item }) => ({
+    code, id: item.id, title: item.title, fine: item.fine || 0, years: item.years || 0, stars: item.stars || 0
+  }));
+  const systemPrompt = [
+    "Ты помощник сотрудника УГИБДД для РМРП.",
+    "Отвечай кратко на русском языке.",
+    "Строго соблюдай правила: лимит срока лишения свободы в расчёте — 8 лет (свыше — только СК и ФСБ); штрафы по гл. IX КоАП удваиваются при режиме ×2; адвокат вызывается игроком через функционал, беседа до 5 мин, звонок до 2 мин.",
+    "Верни JSON вида: {\"advice\":\"...\",\"ids\":[\"koap:9.14\",\"uk:67.1\"]}"
+  ].join(" ");
+
+  const resp = await fetch(cfg.endpoint, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + cfg.apiKey
+    },
+    body: JSON.stringify({
+      model: cfg.model || "gpt-4o-mini",
+      temperature: 0.2,
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: JSON.stringify({ speech: text, govX2: !!state.govX2, candidates: candidateArticles }) }
+      ]
+    })
+  });
+  if (!resp.ok) throw new Error("HTTP " + resp.status);
+  const data = await resp.json();
+  const content = data?.choices?.[0]?.message?.content || "";
+  const jsonMatch = content.match(/\{[\s\S]*\}/);
+  if (!jsonMatch) return { advice: content.trim(), ids: null };
+  return JSON.parse(jsonMatch[0]);
+}
+
+async function runVoiceOrTextAnalysis(rawText) {
+  const text = String(rawText || "").trim();
+  const panel = document.getElementById("aiVoicePanel");
+  const promptInp = document.getElementById("aiPromptInput");
+  const adviceEl = document.getElementById("aiAdviceOutput");
+  const cardsEl = document.getElementById("aiMatchedCards");
+  if (panel) panel.classList.add("active");
+  if (promptInp && promptInp.value !== text) promptInp.value = text;
+
+  const localMatches = matchLocalArticlesByText(text);
+  let finalMatches = localMatches;
+  let adviceText = buildLocalAdvice(text, localMatches);
+
+  if (state.aiConfig && state.aiConfig.endpoint && state.aiConfig.apiKey && text) {
+    adviceEl.textContent = "⏳ Запрос к ИИ...";
+    try {
+      const aiRes = await callOptionalAiEndpoint(text, localMatches);
+      if (aiRes && aiRes.advice) adviceText = aiRes.advice;
+      if (aiRes && Array.isArray(aiRes.ids) && aiRes.ids.length) {
+        const picked = [];
+        const seen = new Set();
+        for (const token of aiRes.ids) {
+          const [code, id] = String(token).split(":");
+          const src = code === "koap" ? KOAP_DATA : code === "uk" ? UK_DATA : code === "pk" ? PROC_DATA : PDD_DATA;
+          const obj = src.find(x => x.id === id);
+          if (obj && !seen.has(code + ":" + id)) { seen.add(code + ":" + id); picked.push({ code, item: obj }); }
+        }
+        if (picked.length) finalMatches = picked;
+      }
+    } catch (err) {
+      adviceText = "[Локальный режим — ошибка ИИ: " + err.message + "]\n" + buildLocalAdvice(text, localMatches);
+    }
+  }
+
+  lastAiMatches = finalMatches;
+  adviceEl.textContent = adviceText;
+
+  const codeLabels = { koap: "КоАП РФ", uk: "УК РФ", pk: "ПК РФ", pdd: "ПДД РФ" };
+  cardsEl.innerHTML = finalMatches.map(({ code, item }) => {
+    const canCalc = code === "koap" || code === "uk";
+    const sub = code === "koap"
+      ? `Штраф: ${formatRub(calcKoapFine(item).amount)}`
+      : code === "uk"
+        ? `${item.years ? formatYears(item.years) + " " : ""}${item.fine ? formatRub(item.fine) : ""}`.trim()
+        : "";
+    return `
+      <div class="gs-item">
+        <div class="gs-item-top">
+          <span class="gs-code">${codeLabels[code]} • ст. ${escapeHtml(item.id)}</span>
+          <span style="font-size:11px;color:var(--text-muted);">${escapeHtml(sub)}</span>
+        </div>
+        <div class="gs-title">${escapeHtml(item.title)}</div>
+        <div class="gs-desc">${escapeHtml(item.desc)}</div>
+        <div class="gs-meta">
+          <div class="gs-actions">
+            ${renderForumButtons(code, item.id)}
+            ${canCalc ? `<button class="btn-copy-link" type="button" data-add-calc="${code}:${escapeHtml(item.id)}">+ В расчёт</button>` : ""}
+          </div>
+          <button class="btn-copy-link" type="button" data-toggle-fav="${escapeHtml(item.id)}">${isFav(item.id) ? "★" : "☆"}</button>
+        </div>
+      </div>
+    `;
+  }).join("") || '<div class="art-desc">Подходящие статьи не найдены.</div>';
+}
+
+function toggleSpeechRecognition() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const bar = document.getElementById("voiceBar");
+  const btn = document.getElementById("voiceHotkeyBtn");
+  const txtEl = document.getElementById("voiceTranscriptText");
+
+  if (!SR) {
+    showToast("Браузер не поддерживает Web Speech API — введите фразу вручную");
+    document.getElementById("aiVoicePanel")?.classList.add("active");
+    document.getElementById("aiPromptInput")?.focus();
+    return;
+  }
+
+  if (isSpeechListening && speechRec) {
+    try { speechRec.stop(); } catch (e) {}
+    return;
+  }
+
+  speechRec = new SR();
+  speechRec.lang = "ru-RU";
+  speechRec.interimResults = true;
+  speechRec.maxAlternatives = 1;
+
+  let finalTranscript = "";
+  isSpeechListening = true;
+  bar?.classList.add("listening");
+  if (btn) btn.textContent = "■ Стоп [F8]";
+  if (txtEl) txtEl.textContent = "Слушаю микрофон...";
+
+  speechRec.onresult = (ev) => {
+    let interim = "";
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      const part = ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) finalTranscript += part + " ";
+      else interim += part;
+    }
+    const combined = (finalTranscript + interim).trim();
+    if (txtEl) txtEl.textContent = combined || "Слушаю...";
+  };
+
+  speechRec.onerror = (ev) => {
+    isSpeechListening = false;
+    bar?.classList.remove("listening");
+    if (btn) btn.textContent = "🎙 Голос / ИИ [F8]";
+    showToast("Микрофон: " + (ev.error || "ошибка распознавания"));
+  };
+
+  speechRec.onend = () => {
+    isSpeechListening = false;
+    bar?.classList.remove("listening");
+    if (btn) btn.textContent = "🎙 Голос / ИИ [F8]";
+    const spoken = (finalTranscript || (txtEl ? txtEl.textContent : "")).trim();
+    if (spoken && spoken !== "Слушаю..." && spoken !== "Слушаю микрофон...") {
+      if (txtEl) txtEl.textContent = spoken;
+      runVoiceOrTextAnalysis(spoken);
+    } else if (txtEl) {
+      txtEl.textContent = "Речь не распознана — нажмите [F8] или введите текст.";
+    }
+  };
+
+  try {
+    speechRec.start();
+  } catch (e) {
+    isSpeechListening = false;
+    bar?.classList.remove("listening");
+    if (btn) btn.textContent = "🎙 Голос / ИИ [F8]";
+    showToast("Не удалось запустить микрофон");
+  }
+}
+
+document.getElementById("voiceHotkeyBtn")?.addEventListener("click", toggleSpeechRecognition);
+document.getElementById("toggleAiPanelBtn")?.addEventListener("click", () => {
+  document.getElementById("aiVoicePanel")?.classList.toggle("active");
+});
+document.getElementById("closeAiPanelBtn")?.addEventListener("click", () => {
+  document.getElementById("aiVoicePanel")?.classList.remove("active");
+});
+document.getElementById("runAiAnalyzeBtn")?.addEventListener("click", () => {
+  const val = document.getElementById("aiPromptInput")?.value || "";
+  if (document.getElementById("voiceTranscriptText")) {
+    document.getElementById("voiceTranscriptText").textContent = val || "—";
+  }
+  runVoiceOrTextAnalysis(val);
+});
+document.getElementById("aiPromptInput")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    document.getElementById("runAiAnalyzeBtn")?.click();
+  }
+});
+document.getElementById("addAiMatchesToCalcBtn")?.addEventListener("click", () => {
+  let added = 0;
+  for (const { code, item } of lastAiMatches) {
+    if (code === "koap" || code === "uk") {
+      state.calcSelected.push({ code, id: item.id });
+      added++;
+    }
+  }
+  if (added) {
+    saveState();
+    renderCalc();
+    showToast(`Добавлено в расчёт: ${added} ст.`);
+  } else {
+    showToast("Нет статей КоАП/УК для добавления");
+  }
+});
+
+const _origRenderNotesTab = renderNotesTab;
+renderNotesTab = function() {
+  _origRenderNotesTab();
+  const cfg = state.aiConfig || {};
+  const ep = document.getElementById("aiEndpointInput");
+  const md = document.getElementById("aiModelInput");
+  const ak = document.getElementById("aiApiKeyInput");
+  const hk = document.getElementById("voiceHotkeyEnabled");
+  if (ep) ep.value = cfg.endpoint || "";
+  if (md) md.value = cfg.model || "gpt-4o-mini";
+  if (ak) ak.value = cfg.apiKey || "";
+  if (hk) hk.checked = cfg.hotkeyF8 !== false;
+};
+
+document.getElementById("saveAiConfigBtn")?.addEventListener("click", () => {
+  state.aiConfig = {
+    endpoint: (document.getElementById("aiEndpointInput")?.value || "").trim(),
+    model: (document.getElementById("aiModelInput")?.value || "gpt-4o-mini").trim() || "gpt-4o-mini",
+    apiKey: (document.getElementById("aiApiKeyInput")?.value || "").trim(),
+    hotkeyF8: !!document.getElementById("voiceHotkeyEnabled")?.checked
+  };
+  saveState();
+  showToast("Настройки ИИ и F8 сохранены");
+});
+
+document.addEventListener("keydown", (e) => {
+  if (window.electronAPI && typeof window.electronAPI.onToggleVoice === "function") return;
+  const tag = document.activeElement ? document.activeElement.tagName : "";
+  if (e.key === "F8" && state.aiConfig?.hotkeyF8 !== false && tag !== "INPUT" && tag !== "TEXTAREA") {
+    e.preventDefault();
+    toggleSpeechRecognition();
+  }
+});
 
 function renderSummary() {
   const onlyFav = document.getElementById("onlyFavsSummary").checked;
@@ -1157,6 +1732,47 @@ function renderStopTab() {
     `;
   }).join("");
   updateSguOutput();
+}
+
+function renderDetentionTab() {
+  const listEl = document.getElementById("detentionChecklist");
+  if (listEl) {
+    listEl.innerHTML = DETENTION_STEPS_BASE.map((txt, idx) => {
+      const key = "d_" + idx;
+      const checked = !!(state.detentionChecks && state.detentionChecks[key]);
+      return `
+        <label class="check-row ${checked ? "checked" : ""}">
+          <input type="checkbox" data-detention-check="${key}" ${checked ? "checked" : ""}>
+          <span><strong>${idx + 1}.</strong> ${escapeHtml(txt)}</span>
+        </label>
+      `;
+    }).join("");
+  }
+
+  const art7Links = document.getElementById("detentionArt7Links");
+  if (art7Links) art7Links.innerHTML = renderForumButtons("pk", "7");
+
+  const art14Links = document.getElementById("detentionArt14Links");
+  if (art14Links) art14Links.innerHTML = renderForumButtons("pk", "14");
+
+  const detIds = ["3", "6", "7", "8", "9", "10", "11", "12", "14", "15", "17", "18", "19"];
+  const artsEl = document.getElementById("detentionArticlesList");
+  if (artsEl) {
+    artsEl.innerHTML = PROC_DATA.filter(x => detIds.includes(x.id)).map(item => `
+      <div class="art-card ${isFav(item.id) ? "pinned-fav" : ""}">
+        <div class="art-top">
+          <span class="art-id">ПК ст. ${escapeHtml(item.id)}</span>
+          ${item.id === "10" ? '<span class="tag tag-arrest">Порядок</span>' : item.id === "8" || item.id === "9" ? '<span class="tag tag-court">Права</span>' : ""}
+        </div>
+        <div class="art-title">${escapeHtml(item.title)}</div>
+        <div class="art-desc">${escapeHtml(item.desc)}</div>
+        <div class="art-foot">
+          <div class="art-links">${renderForumButtons("pk", item.id)}</div>
+          <button class="btn-copy-link" type="button" data-toggle-fav="${escapeHtml(item.id)}">${isFav(item.id) ? "★" : "☆"}</button>
+        </div>
+      </div>
+    `).join("");
+  }
 }
 
 function renderForce25Tab() {
@@ -1612,9 +2228,9 @@ function downloadSelfHtml() {
   const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "zakonka-rmrp-v4.html";
+  a.download = "zakonka-rmrp-v6.html";
   a.click();
-  showToast("Файл zakonka-rmrp-v4.html скачан");
+  showToast("Файл zakonka-rmrp-v6.html скачан");
 }
 
 function switchTab(tabId) {
@@ -1627,6 +2243,7 @@ function renderAll() {
   document.getElementById("forumTextFragToggle").checked = !!state.forumTextFrag;
   renderSummary();
   renderStopTab();
+  renderDetentionTab();
   renderForce25Tab();
   renderKoapTab();
   renderUkTab();
@@ -1696,6 +2313,11 @@ document.addEventListener("change", (e) => {
     state.stopChecks[t.getAttribute("data-stop-check")] = t.checked;
     saveState();
     renderStopTab();
+  } else if (t.hasAttribute("data-detention-check")) {
+    if (!state.detentionChecks) state.detentionChecks = {};
+    state.detentionChecks[t.getAttribute("data-detention-check")] = t.checked;
+    saveState();
+    renderDetentionTab();
   } else if (t.hasAttribute("data-weapon-check")) {
     state.weaponChecks[t.getAttribute("data-weapon-check")] = t.checked;
     saveState();
@@ -1775,6 +2397,12 @@ document.getElementById("copySguBtn").addEventListener("click", () => {
 document.getElementById("swapStopSteps").addEventListener("change", renderStopTab);
 document.getElementById("resetStopBtn").addEventListener("click", () => {
   state.stopChecks = {}; saveState(); renderStopTab(); showToast("Чек-лист сброшен");
+});
+document.getElementById("resetDetentionBtn")?.addEventListener("click", () => {
+  state.detentionChecks = {}; saveState(); renderDetentionTab(); showToast("Чек-лист задержания сброшен");
+});
+document.getElementById("copyDetentionRightsBtn")?.addEventListener("click", () => {
+  copyText(document.getElementById("detentionRightsText")?.textContent || "");
 });
 document.getElementById("resetWeaponBtn").addEventListener("click", () => {
   state.weaponChecks = {}; saveState(); renderForce25Tab(); showToast("Чек-лист сброшен");
@@ -1877,6 +2505,253 @@ document.addEventListener("keydown", (e) => {
 });
 
 renderAll();
+</script>
+<script>
+  (function () {
+    if (window.__rmrpVoiceInitialized) return;
+    window.__rmrpVoiceInitialized = true;
+
+    let recorder = null;
+    let chunks = [];
+    let stream = null;
+    let busy = false;
+
+    const voiceBar = document.getElementById("voiceBar");
+    const voiceBtn =
+      document.getElementById("voiceHotkeyBtn") ||
+      Array.from(document.querySelectorAll("button")).find((b) => /голос/i.test(b.textContent || ""));
+    const statusHint = document.getElementById("voiceStatusHint");
+
+    function setRecordingUi(isRecording, isProcessing) {
+      if (voiceBar) voiceBar.classList.toggle("listening", !!isRecording);
+      if (voiceBtn) {
+        if (isProcessing) voiceBtn.textContent = "⏳ Распознаю...";
+        else if (isRecording) voiceBtn.textContent = "■ Стоп [F8]";
+        else voiceBtn.textContent = "🎙 Голос / ИИ [F8]";
+      }
+    }
+
+    function findSpeechBox() {
+      const direct =
+        document.getElementById("voiceTranscriptText") ||
+        document.getElementById("speechText") ||
+        document.getElementById("voiceText") ||
+        document.getElementById("voiceOutput") ||
+        document.querySelector("[data-voice-text]");
+      if (direct) return direct;
+
+      const nodes = Array.from(document.querySelectorAll("div, p, span, label"));
+      const speechLabel = nodes.find((el) => /^\s*Речь\s*:?\s*$/i.test(el.textContent || ""));
+      if (speechLabel && speechLabel.parentElement) {
+        return speechLabel.nextElementSibling || speechLabel.parentElement;
+      }
+      return null;
+    }
+
+    function findSearchInput() {
+      return (
+        document.getElementById("globalSearchInput") ||
+        document.getElementById("searchInput") ||
+        document.getElementById("search") ||
+        document.querySelector('input[type="search"]') ||
+        document.querySelector('input[placeholder*="поиск" i], input[placeholder*="стать" i]') ||
+        document.querySelector('input[type="text"]')
+      );
+    }
+
+    function findAnalyzeInput() {
+      return (
+        document.getElementById("aiPromptInput") ||
+        document.getElementById("aiInput") ||
+        document.getElementById("analyzeInput") ||
+        document.getElementById("situationInput") ||
+        document.querySelector("textarea")
+      );
+    }
+
+    function setSpeechStatus(msg) {
+      console.log("[RMRP Voice]", msg);
+      const box = findSpeechBox();
+      if (box) box.textContent = msg;
+    }
+
+    function applyRecognizedText(text) {
+      const clean = (text || "").trim();
+      setSpeechStatus(clean || "Ничего не распознано");
+      if (!clean) return;
+
+      const searchInput = findSearchInput();
+      const analyzeInput = findAnalyzeInput();
+      const aiPanel = document.getElementById("aiVoicePanel");
+      const active = document.activeElement;
+      const preferAnalyze =
+        analyzeInput &&
+        (active === analyzeInput || (aiPanel && aiPanel.classList.contains("active")));
+      const dest = preferAnalyze ? analyzeInput : (searchInput || analyzeInput);
+
+      if (dest) {
+        dest.value = clean;
+        dest.dispatchEvent(new Event("input", { bubbles: true }));
+        dest.dispatchEvent(new Event("change", { bubbles: true }));
+        dest.focus();
+      }
+      if (preferAnalyze && typeof runVoiceOrTextAnalysis === "function") {
+        runVoiceOrTextAnalysis(clean);
+      }
+    }
+
+    function normalizeAndAnalyze(samples) {
+      let peak = 0;
+      let sumSq = 0;
+      for (let i = 0; i < samples.length; i++) {
+        const abs = Math.abs(samples[i]);
+        if (abs > peak) peak = abs;
+        sumSq += samples[i] * samples[i];
+      }
+      const rms = Math.sqrt(sumSq / Math.max(1, samples.length));
+      if (peak > 0.008 && peak < 0.8) {
+        const gain = Math.min(0.85 / peak, 12);
+        for (let i = 0; i < samples.length; i++) {
+          samples[i] = Math.max(-1, Math.min(1, samples[i] * gain));
+        }
+      }
+      return { peak, rms, duration: samples.length / 16000 };
+    }
+
+    async function toFloat32Mono16k(blob) {
+      const arrayBuffer = await blob.arrayBuffer();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = new AudioCtx();
+      const decoded = await audioCtx.decodeAudioData(arrayBuffer);
+      await audioCtx.close();
+
+      const targetRate = 16000;
+      const length = Math.max(1, Math.ceil(decoded.duration * targetRate));
+      const offline = new OfflineAudioContext(1, length, targetRate);
+      const src = offline.createBufferSource();
+      src.buffer = decoded;
+      src.connect(offline.destination);
+      src.start(0);
+      const rendered = await offline.startRendering();
+      const raw = rendered.getChannelData(0);
+      const stats = normalizeAndAnalyze(raw);
+      return { samples: Array.from(raw), stats };
+    }
+
+    async function toggleVoice() {
+      if (busy) return;
+
+      if (recorder && recorder.state === "recording") {
+        busy = true;
+        setRecordingUi(false, true);
+        setSpeechStatus("Распознаю...");
+        recorder.stop();
+        return;
+      }
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            channelCount: 1,
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+          },
+        });
+        const track = stream.getAudioTracks()[0];
+        console.log("[RMRP Voice] Mic:", track ? track.label : "not found");
+
+        const mimeCandidates = [
+          "audio/webm;codecs=opus",
+          "audio/webm",
+          "audio/ogg;codecs=opus",
+        ];
+        const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m));
+        const fallbackMime = supportedMime || "audio/webm";
+
+        chunks = [];
+        recorder = supportedMime
+          ? new MediaRecorder(stream, { mimeType: supportedMime })
+          : new MediaRecorder(stream);
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = async () => {
+          try {
+            if (stream) {
+              stream.getTracks().forEach((t) => t.stop());
+              stream = null;
+            }
+            if (!chunks.length) {
+              setSpeechStatus("Пустая запись");
+              return;
+            }
+            const activeMime = (chunks[0] && chunks[0].type) || fallbackMime;
+            const blob = new Blob(chunks, { type: activeMime });
+            const { samples, stats } = await toFloat32Mono16k(blob);
+            console.log(
+              `[RMRP Voice] Duration: ${stats.duration.toFixed(2)}s | Peak: ${stats.peak.toFixed(3)} | RMS: ${stats.rms.toFixed(3)}`
+            );
+
+            if (stats.duration < 0.4) {
+              setSpeechStatus("Слишком короткая запись");
+              return;
+            }
+            if (stats.peak < 0.008) {
+              setSpeechStatus("Микрофон почти не слышно (проверь устройство)");
+              return;
+            }
+            if (!window.electronAPI || typeof window.electronAPI.transcribeAudio !== "function") {
+              setSpeechStatus("Ошибка: electronAPI недоступен");
+              return;
+            }
+
+            const res = await window.electronAPI.transcribeAudio(samples);
+            if (res && res.error) {
+              setSpeechStatus("Ошибка Whisper: " + res.error);
+            } else {
+              applyRecognizedText(res ? res.text : "");
+            }
+          } catch (err) {
+            setSpeechStatus("Ошибка: " + (err.message || err));
+          } finally {
+            recorder = null;
+            chunks = [];
+            busy = false;
+            setRecordingUi(false, false);
+          }
+        };
+
+        recorder.start();
+        setRecordingUi(true, false);
+        setSpeechStatus("Запись... нажмите F8");
+      } catch (err) {
+        setSpeechStatus("Микрофон недоступен: " + (err.message || err));
+        busy = false;
+        setRecordingUi(false, false);
+      }
+    }
+
+    if (window.electronAPI && typeof window.electronAPI.onToggleVoice === "function") {
+      window.electronAPI.onToggleVoice(toggleVoice);
+      if (statusHint) statusHint.textContent = "Whisper Local RU";
+      console.log("[RMRP Voice] Connected to Electron Whisper");
+    }
+
+    if (voiceBtn) {
+      voiceBtn.addEventListener(
+        "click",
+        (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          toggleVoice();
+        },
+        true
+      );
+    }
+  })();
 </script>
 </body>
 </html>
